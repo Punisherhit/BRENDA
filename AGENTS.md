@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the celebration's copy, memory entries, photo sources, and optional music in centralized configuration data, separate from presentation, so personal details can be replaced without changing layout.
