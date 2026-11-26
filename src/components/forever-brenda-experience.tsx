@@ -7,6 +7,7 @@ import {
   Check,
   ChevronDown,
   Flower2,
+  GraduationCap,
   Heart,
   Music2,
   Pause,
@@ -48,17 +49,26 @@ function PhotoFrame({
   className = "",
   loading = "lazy",
   label = "A photograph will be added here",
+  temporaryLabel,
 }: {
   src: string;
   alt: string;
   className?: string;
   loading?: "eager" | "lazy";
   label?: string;
+  temporaryLabel?: string;
 }) {
   return (
     <div className={`photo-frame relative overflow-hidden ${className}`}>
       {src ? (
-        <img className="h-full w-full object-cover" src={src} alt={alt} loading={loading} />
+        <>
+          <img className="h-full w-full object-cover" src={src} alt={alt} loading={loading} />
+          {temporaryLabel && (
+            <span className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] border border-champagne/45 bg-background/90 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-wine">
+              {temporaryLabel}
+            </span>
+          )}
+        </>
       ) : (
         <div className="photo-placeholder flex h-full min-h-48 flex-col items-center justify-center gap-3 px-5 text-center">
           <Flower2 aria-hidden="true" className="h-6 w-6 text-champagne" />
@@ -90,9 +100,33 @@ function Petals() {
   );
 }
 
+function Confetti({ reduceMotion }: { reduceMotion: boolean }) {
+  const pieces = [
+    "left-[8%] top-[18%]",
+    "left-[21%] top-[69%]",
+    "left-[79%] top-[16%]",
+    "left-[91%] top-[65%]",
+    "left-[59%] top-[9%]",
+    "left-[42%] top-[84%]",
+  ];
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {pieces.map((position, index) => (
+        <motion.span
+          key={position}
+          className={`confetti-piece ${position}`}
+          animate={reduceMotion ? false : { y: [0, index % 2 ? 16 : -14, 0], rotate: [0, 95, 0] }}
+          transition={{ duration: 5 + index, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function ForeverBrendaExperience() {
   const reduceMotion = useReducedMotion();
   const [opened, setOpened] = useState(false);
+  const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [letterOpen, setLetterOpen] = useState(false);
   const [finalReveal, setFinalReveal] = useState(false);
   const [secretOpen, setSecretOpen] = useState(false);
@@ -102,6 +136,7 @@ export function ForeverBrendaExperience() {
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const touchStartX = useRef<number | null>(null);
   const hasMusic = Boolean(siteContent.musicUrl);
 
   useEffect(() => {
@@ -145,6 +180,15 @@ export function ForeverBrendaExperience() {
     document.querySelector(selector)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
   };
 
+  const openSurprise = () => {
+    if (envelopeOpen) return;
+    setEnvelopeOpen(true);
+    window.setTimeout(() => {
+      setOpened(true);
+      window.setTimeout(() => scrollTo("#her-moment"), 450);
+    }, reduceMotion ? 0 : 650);
+  };
+
   const formatTime = (seconds: number) => {
     if (!Number.isFinite(seconds)) return "0:00";
     const minutes = Math.floor(seconds / 60);
@@ -179,29 +223,27 @@ export function ForeverBrendaExperience() {
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 aria-hidden="true"
               >
-                <div className="envelope relative flex h-28 w-48 items-center justify-center">
+                <motion.div
+                  className="envelope relative flex h-28 w-48 items-center justify-center"
+                  animate={envelopeOpen ? { rotateX: [0, -12, 78], scale: [1, 1.05, 0.94], opacity: [1, 1, 0.7] } : { rotateX: 0, scale: 1, opacity: 1 }}
+                  transition={{ duration: reduceMotion ? 0.01 : 0.62 }}
+                >
                   <span className="envelope-fold" />
                   <span className="envelope-seal flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
                     <Heart className="h-4 w-4 fill-current" />
                   </span>
-                </div>
+                </motion.div>
               </motion.div>
 
               <Button
                 className="h-12 px-7 text-xs uppercase tracking-[0.15em] shadow-md"
-                onClick={() => {
-                  setOpened(true);
-                  window.setTimeout(() => scrollTo("#her-moment"), 450);
-                }}
+                onClick={openSurprise}
+                disabled={envelopeOpen}
               >
                 <Heart aria-hidden="true" className="h-4 w-4" />
                 {siteContent.opening.button}
               </Button>
-              <Button
-                variant="ghost"
-                className="mt-4 text-xs text-muted-foreground"
-                onClick={() => setOpened(true)}
-              >
+              <Button variant="ghost" className="mt-4 text-xs text-muted-foreground" onClick={() => setOpened(true)}>
                 Skip opening
               </Button>
             </div>
@@ -215,7 +257,7 @@ export function ForeverBrendaExperience() {
             <a href="#top" className="font-display text-lg font-semibold text-wine">
               {siteContent.name}
             </a>
-            <div className="hidden items-center gap-6 md:flex">
+            <div className="flex max-w-[40vw] items-center gap-4 overflow-x-auto whitespace-nowrap md:max-w-none md:gap-6">
               {navItems.map((item) => (
                 <a key={item.href} href={item.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
                   {item.label}
@@ -270,9 +312,10 @@ export function ForeverBrendaExperience() {
                 <div className="portrait-frame aspect-[4/5] overflow-hidden">
                   <PhotoFrame
                     src={portraitImage}
-                    alt="An image to replace with Brenda's portrait"
+                    alt="Temporary generated portrait of a fictional graduate; replace with Brenda's portrait"
                     loading="eager"
                     label="A portrait of Brenda will go here"
+                    temporaryLabel="Illustrative only · not Brenda"
                     className="h-full"
                   />
                 </div>
@@ -290,11 +333,20 @@ export function ForeverBrendaExperience() {
             </div>
           </section>
 
-          <section className="bg-wine py-20 text-primary-foreground sm:py-28">
+          <section className="relative overflow-hidden bg-wine py-20 text-primary-foreground sm:py-28">
+            <Confetti reduceMotion={Boolean(reduceMotion)} />
             <div className="mx-auto grid max-w-6xl gap-12 px-6 sm:px-10 md:grid-cols-[0.82fr_1.18fr] md:items-center">
               <div>
                 <SectionEyebrow>Her moment to shine</SectionEyebrow>
-                <p className="font-display text-7xl font-medium leading-none sm:text-8xl">She did it.</p>
+                <div className="flex items-center gap-4">
+                  <p className="font-display text-7xl font-medium leading-none sm:text-8xl">She did it.</p>
+                  <motion.span
+                    animate={reduceMotion ? false : { rotate: [-5, 5, -5], y: [0, -3, 0] }}
+                    transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <GraduationCap aria-hidden="true" className="h-9 w-9 shrink-0 text-champagne sm:h-12 sm:w-12" />
+                  </motion.span>
+                </div>
                 <div className="mt-8 h-px w-20 bg-champagne" />
                 <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-champagne">
                   Graduate · {siteContent.qualification}
@@ -320,6 +372,7 @@ export function ForeverBrendaExperience() {
                   alt="A generated editorial visual to replace with Brenda's portrait"
                   className="aspect-[4/5]"
                   label="Replace this temporary visual with a photograph of Brenda"
+                  temporaryLabel="Temporary graduation visual"
                 />
                 <span aria-hidden="true" className="absolute -bottom-4 -right-4 h-24 w-24 border-b border-r border-champagne" />
               </div>
@@ -380,6 +433,7 @@ export function ForeverBrendaExperience() {
                           alt={memory.imageAlt}
                           className="aspect-[16/10]"
                           label="Add a personal photograph for this memory"
+                          temporaryLabel="Generated placeholder · replace with your photo"
                         />
                       </div>
                       <div className={`flex flex-col justify-center ${index % 2 ? "sm:col-start-1 sm:row-start-1 sm:items-end sm:text-right" : ""}`}>
@@ -425,6 +479,7 @@ export function ForeverBrendaExperience() {
                       alt={photo.imageAlt}
                       className={`aspect-[4/5] transition-shadow group-hover:shadow-lg ${index % 2 === 1 ? "aspect-square" : ""}`}
                       label="Replace with a photograph from your own story"
+                      temporaryLabel="Generated placeholder"
                     />
                     <span className="mt-3 block font-script text-2xl text-wine">{photo.caption}</span>
                   </motion.button>
@@ -585,12 +640,28 @@ export function ForeverBrendaExperience() {
                 <DialogTitle className="font-display text-2xl text-wine">{siteContent.gallery[selectedPhoto].caption}</DialogTitle>
                 <DialogDescription>Temporary visual — replace with a photograph from your story.</DialogDescription>
               </DialogHeader>
-              <PhotoFrame
-                src={siteContent.gallery[selectedPhoto].image}
-                alt={siteContent.gallery[selectedPhoto].imageAlt}
-                className="max-h-[65svh] min-h-[34svh]"
-                label="Add a favourite photograph here"
-              />
+              <div
+                className="touch-pan-y"
+                onTouchStart={(event) => {
+                  touchStartX.current = event.touches.item(0)?.clientX ?? null;
+                }}
+                onTouchEnd={(event) => {
+                  const start = touchStartX.current;
+                  const touch = event.changedTouches.item(0);
+                  touchStartX.current = null;
+                  if (start !== null && touch && Math.abs(touch.clientX - start) > 44) {
+                    changePhoto(touch.clientX < start ? 1 : -1);
+                  }
+                }}
+              >
+                <PhotoFrame
+                  src={siteContent.gallery[selectedPhoto].image}
+                  alt={siteContent.gallery[selectedPhoto].imageAlt}
+                  className="max-h-[65svh] min-h-[34svh]"
+                  label="Add a favourite photograph here"
+                  temporaryLabel="Generated placeholder · replace with your photo"
+                />
+              </div>
               <div className="flex justify-between">
                 <Button variant="outline" onClick={() => changePhoto(-1)} aria-label="Previous photograph">
                   <ArrowLeft aria-hidden="true" /> Previous
