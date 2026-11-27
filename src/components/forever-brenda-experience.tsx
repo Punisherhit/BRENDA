@@ -339,7 +339,7 @@ export function ForeverBrendaExperience() {
               <div>
                 <SectionEyebrow>Her moment to shine</SectionEyebrow>
                 <div className="flex items-center gap-4">
-                  <p className="font-display text-7xl font-medium leading-none sm:text-8xl">She did it.</p>
+                <h2 className="font-display text-7xl font-medium leading-none sm:text-8xl">She did it.</h2>
                   <motion.span
                     animate={reduceMotion ? false : { rotate: [-5, 5, -5], y: [0, -3, 0] }}
                     transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
@@ -538,9 +538,7 @@ export function ForeverBrendaExperience() {
               <div>
                 <SectionEyebrow>A little music, if you like</SectionEyebrow>
                 <h2 className="font-display text-3xl font-medium text-wine sm:text-4xl">A quiet soundtrack for this moment.</h2>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Music is optional and stays off until you press play. Add your licensed instrumental in the settings first.
-                </p>
+                <p className="mt-3 text-sm text-muted-foreground">No instrumental has been added yet.</p>
               </div>
               <div className="flex items-center gap-4 border-y border-border py-4 md:min-w-72">
                 <Button
