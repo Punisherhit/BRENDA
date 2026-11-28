@@ -47,6 +47,7 @@ function PhotoFrame({
   src,
   alt,
   className = "",
+  imageClassName = "",
   loading = "lazy",
   label = "A photograph will be added here",
   temporaryLabel,
@@ -54,6 +55,7 @@ function PhotoFrame({
   src: string;
   alt: string;
   className?: string;
+  imageClassName?: string;
   loading?: "eager" | "lazy";
   label?: string;
   temporaryLabel?: string;
@@ -62,9 +64,9 @@ function PhotoFrame({
     <div className={`photo-frame relative overflow-hidden ${className}`}>
       {src ? (
         <>
-          <img className="h-full w-full object-cover" src={src} alt={alt} loading={loading} />
+          <img className={`h-full w-full object-cover ${imageClassName}`} src={src} alt={alt} loading={loading} />
           {temporaryLabel && (
-            <span className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] border border-champagne/45 bg-background/90 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-wine">
+            <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] border border-champagne/45 bg-background/90 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-wine">
               {temporaryLabel}
             </span>
           )}
@@ -185,7 +187,6 @@ export function ForeverBrendaExperience() {
     setEnvelopeOpen(true);
     window.setTimeout(() => {
       setOpened(true);
-      window.setTimeout(() => scrollTo("#her-moment"), 450);
     }, reduceMotion ? 0 : 650);
   };
 
@@ -253,34 +254,45 @@ export function ForeverBrendaExperience() {
 
       <div className="min-h-screen bg-background text-foreground">
         <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
-          <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-            <a href="#top" className="font-display text-lg font-semibold text-wine">
-              {siteContent.name}
-            </a>
-            <div className="flex max-w-[40vw] items-center gap-4 overflow-x-auto whitespace-nowrap md:max-w-none md:gap-6">
+          <nav aria-label="Main navigation" className="mx-auto max-w-7xl">
+            <div className="flex items-center justify-between gap-4 px-5 py-2.5 sm:px-8 md:py-3">
+              <a href="#top" className="whitespace-nowrap font-display text-base font-semibold text-wine sm:text-lg">
+                {siteContent.name}
+              </a>
+              <div className="hidden items-center gap-6 md:flex">
+                {navItems.map((item) => (
+                  <a key={item.href} href={item.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+              <Button
+                aria-label="Open a private message"
+                variant="ghost"
+                size="icon"
+                className="shrink-0 text-champagne"
+                onClick={() => setSecretOpen(true)}
+                title="A little secret"
+              >
+                <Heart className="h-4 w-4" />
+              </Button>
+            </div>
+            <div className="border-t border-border/50 md:hidden">
+              <div className="flex items-center gap-6 overflow-x-auto whitespace-nowrap px-5 py-2.5 text-xs sm:px-8">
               {navItems.map((item) => (
                 <a key={item.href} href={item.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
                   {item.label}
                 </a>
               ))}
+              </div>
             </div>
-            <Button
-              aria-label="Open a private message"
-              variant="ghost"
-              size="icon"
-              className="text-champagne"
-              onClick={() => setSecretOpen(true)}
-              title="A little secret"
-            >
-              <Heart className="h-4 w-4" />
-            </Button>
           </nav>
         </header>
 
         <main id="top">
           <section id="her-moment" className="opening-backdrop relative overflow-hidden">
             <Petals />
-            <div className="relative mx-auto grid min-h-[calc(100svh-57px)] max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-[1.05fr_0.95fr] md:px-12 md:py-24">
+            <div className="relative mx-auto grid min-h-[calc(100svh-8rem)] max-w-7xl items-center gap-8 px-6 py-8 md:min-h-[calc(100svh-57px)] md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:px-12 md:py-24">
               <motion.div
                 initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -288,15 +300,15 @@ export function ForeverBrendaExperience() {
                 className="relative z-10"
               >
                 <SectionEyebrow>4 December 2026 · A day for you</SectionEyebrow>
-                <h2 className="text-balance font-display text-5xl font-medium leading-[0.99] text-wine sm:text-7xl">
+                <h2 className="text-balance font-display text-4xl font-medium leading-[0.99] text-wine sm:text-7xl">
                   The world celebrates your achievement.
                   <span className="mt-2 block italic text-rose">I celebrate you.</span>
                 </h2>
-                <p className="mt-7 font-script text-5xl text-wine sm:text-6xl">{siteContent.recipient}</p>
-                <p className="mt-3 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
+                <p className="mt-5 font-script text-5xl text-wine sm:mt-7 sm:text-6xl">{siteContent.recipient}</p>
+                <p className="mt-2 max-w-lg text-sm leading-7 text-muted-foreground sm:mt-3 sm:text-base">
                   Today, your hard work becomes a beautiful new beginning. This little corner of the world is all yours.
                 </p>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-8">
                   <Button onClick={() => scrollTo("#our-story")} className="gap-3">
                     Your story, our story <ArrowDown aria-hidden="true" className="h-4 w-4" />
                   </Button>
@@ -309,13 +321,14 @@ export function ForeverBrendaExperience() {
                 transition={{ duration: 1, delay: 0.25 }}
                 className="relative mx-auto w-full max-w-md md:ml-auto"
               >
-                <div className="portrait-frame aspect-[4/5] overflow-hidden">
+                <div className="portrait-frame aspect-[16/10] overflow-hidden sm:aspect-[4/5]">
                   <PhotoFrame
                     src={portraitImage}
                     alt="Temporary generated portrait of a fictional graduate; replace with Brenda's portrait"
                     loading="eager"
                     label="A portrait of Brenda will go here"
                     temporaryLabel="Illustrative only · not Brenda"
+                    imageClassName="object-top"
                     className="h-full"
                   />
                 </div>
