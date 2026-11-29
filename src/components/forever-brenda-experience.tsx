@@ -328,11 +328,11 @@ export function ForeverBrendaExperience() {
                     loading="eager"
                     label="A portrait of Brenda will go here"
                     temporaryLabel="Illustrative only · not Brenda"
-                    imageClassName="object-top"
+                    imageClassName="portrait-focus"
                     className="h-full"
                   />
                 </div>
-                <p className="absolute -bottom-5 -left-2 rounded-sm border border-champagne/50 bg-background px-5 py-3 font-script text-3xl text-wine sm:-left-8">
+                <p className="absolute -bottom-5 -left-2 rounded-sm border border-champagne/50 bg-background px-4 py-2 font-script text-2xl text-wine sm:-left-8 sm:px-5 sm:py-3 sm:text-3xl">
                   Beautiful is an understatement.
                 </p>
               </motion.div>

@@ -233,6 +233,8 @@
 
 .envelope-seal { z-index: 1; box-shadow: 0 2px 12px color-mix(in oklch, var(--wine) 18%, transparent); }
 
+.portrait-focus { object-position: center 27%; }
+
 .confetti-piece {
   position: absolute;
   width: 0.35rem;
