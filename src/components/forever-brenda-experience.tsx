@@ -30,7 +30,8 @@ import {
 const navItems = [
   { label: "Her moment", href: "#her-moment" },
   { label: "Our story", href: "#our-story" },
-  { label: "Photographs", href: "#photographs" },
+  { label: "Her journey", href: "#photographs" },
+  { label: "Poems", href: "#poems" },
   { label: "A letter", href: "#love-letter" },
 ];
 
@@ -195,6 +196,8 @@ export function ForeverBrendaExperience() {
     const minutes = Math.floor(seconds / 60);
     return `${minutes}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
   };
+
+  const galleryStages = [...new Set(siteContent.gallery.map((photo) => photo.stage))];
 
   return (
     <>
@@ -416,6 +419,35 @@ export function ForeverBrendaExperience() {
             </div>
           </section>
 
+          <section id="poems" className="bg-background py-20 sm:py-28">
+            <div className="mx-auto max-w-7xl px-6 sm:px-10">
+              <div className="mx-auto mb-12 max-w-2xl text-center">
+                <SectionEyebrow>A few lines for you</SectionEyebrow>
+                <h2 className="text-balance font-display text-5xl font-medium text-wine sm:text-6xl">
+                  Little poems, a very big love.
+                </h2>
+              </div>
+              <div className="grid gap-10 sm:grid-cols-3 sm:gap-8">
+                {siteContent.poems.map((poem, index) => (
+                  <motion.article
+                    key={poem.title}
+                    initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                    whileInView={reduceMotion ? false : { opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: index * 0.12 }}
+                    className="border-t border-champagne/55 pt-5 text-center"
+                  >
+                    <Heart aria-hidden="true" className="mx-auto mb-4 h-4 w-4 text-rose" />
+                    <h3 className="font-display text-2xl font-semibold text-wine">{poem.title}</h3>
+                    <p className="mt-4 whitespace-pre-line font-display text-lg leading-relaxed text-muted-foreground">
+                      {poem.verse}
+                    </p>
+                  </motion.article>
+                ))}
+              </div>
+            </div>
+          </section>
+
           <section id="our-story" className="bg-background py-20 sm:py-28">
             <div className="mx-auto max-w-7xl px-6 sm:px-10">
               <div className="mx-auto mb-16 max-w-2xl text-center">
@@ -468,35 +500,63 @@ export function ForeverBrendaExperience() {
             <div className="mx-auto max-w-7xl px-6 sm:px-10">
               <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
                 <div>
-                  <SectionEyebrow>Our private photo gallery</SectionEyebrow>
+                  <SectionEyebrow>Her journey, year by year</SectionEyebrow>
                   <h2 className="text-balance font-display text-5xl font-medium text-wine sm:text-6xl">
-                    Every picture holds a little piece of us.
+                    From first year to graduation day.
                   </h2>
                 </div>
                 <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-                  Temporary editorial images are here for now. Replace them with your own photographs whenever you are ready.
+                  Fifteen temporary images mark the way. Replace them with Brenda's photographs whenever they are ready.
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-                {siteContent.gallery.map((photo, index) => (
-                  <motion.button
-                    key={`${photo.caption}-${index}`}
-                    type="button"
-                    onClick={() => setSelectedPhoto(index)}
-                    className={`group relative cursor-zoom-in text-left ${index === 1 ? "md:mt-12" : ""} ${index === 2 ? "md:-mt-5" : ""}`}
-                    aria-label={`Open photograph ${index + 1}: ${photo.caption}`}
-                    {...(reduceMotion ? {} : { whileHover: { y: -4 } })}
-                  >
-                    <PhotoFrame
-                      src={photo.image}
-                      alt={photo.imageAlt}
-                      className={`aspect-[4/5] transition-shadow group-hover:shadow-lg ${index % 2 === 1 ? "aspect-square" : ""}`}
-                      label="Replace with a photograph from your own story"
-                      temporaryLabel="Generated placeholder"
-                    />
-                    <span className="mt-3 block font-script text-2xl text-wine">{photo.caption}</span>
-                  </motion.button>
-                ))}
+              <div className="space-y-14">
+                {galleryStages.map((stage, stageIndex) => {
+                  const stagePhotos = siteContent.gallery
+                    .map((photo, index) => ({ photo, index }))
+                    .filter(({ photo }) => photo.stage === stage);
+
+                  return (
+                    <section key={stage} aria-label={stage}>
+                      <motion.div
+                        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                        whileInView={reduceMotion ? false : { opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: stageIndex * 0.06 }}
+                        className="mb-5 flex items-end justify-between gap-4 border-b border-champagne/55 pb-3"
+                      >
+                        <h3 className="font-display text-3xl font-medium text-wine">{stage}</h3>
+                        <span className="text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                          {stagePhotos.length} photographs
+                        </span>
+                      </motion.div>
+                      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+                        {stagePhotos.map(({ photo, index }, photoIndex) => (
+                          <motion.button
+                            key={`${photo.stage}-${photo.caption}-${index}`}
+                            type="button"
+                            onClick={() => setSelectedPhoto(index)}
+                            className="group relative cursor-zoom-in text-left"
+                            aria-label={`Open ${photo.stage} photograph ${photoIndex + 1}: ${photo.caption}`}
+                            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                            whileInView={reduceMotion ? false : { opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.15 }}
+                            transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: photoIndex * 0.07 }}
+                            {...(reduceMotion ? {} : { whileHover: { y: -4 } })}
+                          >
+                            <PhotoFrame
+                              src={photo.image}
+                              alt={photo.imageAlt}
+                              className={`aspect-[4/5] transition-shadow group-hover:shadow-lg ${photoIndex % 2 === 1 ? "aspect-square" : ""}`}
+                              label={`Add Brenda's ${stage.toLowerCase()} photograph here`}
+                              temporaryLabel="Generated placeholder"
+                            />
+                            <span className="mt-3 block font-script text-2xl text-wine">{photo.caption}</span>
+                          </motion.button>
+                        ))}
+                      </div>
+                    </section>
+                  );
+                })}
               </div>
             </div>
           </section>
@@ -523,9 +583,9 @@ export function ForeverBrendaExperience() {
                 <AnimatePresence initial={false}>
                   {letterOpen && (
                     <motion.div
-                      initial={reduceMotion ? false : { opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
+                      initial={reduceMotion ? false : { opacity: 0, height: 0, y: 10 }}
+                      animate={{ opacity: 1, height: "auto", y: 0 }}
+                      {...(reduceMotion ? {} : { exit: { opacity: 0, height: 0, y: -6 } })}
                       transition={{ duration: reduceMotion ? 0.01 : 0.55 }}
                       className="overflow-hidden"
                     >
