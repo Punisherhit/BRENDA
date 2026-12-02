@@ -432,7 +432,7 @@ export function ForeverBrendaExperience() {
                   <motion.article
                     key={poem.title}
                     initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                    whileInView={reduceMotion ? false : { opacity: 1, y: 0 }}
+                    {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: index * 0.12 }}
                     className="border-t border-champagne/55 pt-5 text-center"
@@ -519,7 +519,7 @@ export function ForeverBrendaExperience() {
                     <section key={stage} aria-label={stage}>
                       <motion.div
                         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                        whileInView={reduceMotion ? false : { opacity: 1, y: 0 }}
+                        {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
                         viewport={{ once: true, amount: 0.4 }}
                         transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: stageIndex * 0.06 }}
                         className="mb-5 flex items-end justify-between gap-4 border-b border-champagne/55 pb-3"
@@ -538,7 +538,7 @@ export function ForeverBrendaExperience() {
                             className="group relative cursor-zoom-in text-left"
                             aria-label={`Open ${photo.stage} photograph ${photoIndex + 1}: ${photo.caption}`}
                             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                            whileInView={reduceMotion ? false : { opacity: 1, y: 0 }}
+                            {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
                             viewport={{ once: true, amount: 0.15 }}
                             transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: photoIndex * 0.07 }}
                             {...(reduceMotion ? {} : { whileHover: { y: -4 } })}
