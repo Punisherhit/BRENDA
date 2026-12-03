@@ -11,13 +11,13 @@ describe("Forever Brenda celebration details", () => {
     expect(siteContent.qualification).toBe("Diploma in Emergency Medical Technician");
   });
 
-  it("spans the photo journey from first year through graduation", () => {
-    expect(siteContent.gallery).toHaveLength(15);
-    expect(siteContent.gallery[0]?.stage).toBe("First year");
-    expect(siteContent.gallery.at(-1)?.stage).toBe("Graduation day");
+  it("shows the seven distinct photos in the gallery in upload order", () => {
+    expect(siteContent.gallery).toHaveLength(7);
+    expect(siteContent.gallery.every((photo) => photo.stage === "Her journey")).toBe(true);
+    expect(new Set(siteContent.gallery.map((photo) => photo.image)).size).toBe(7);
   });
 
-  it("includes three poems and 15 unique temporary image assets", () => {
+  it("uses the uploaded photo assets throughout the celebration", () => {
     const configuredImages = [
       portraitImage,
       aboutImage,
@@ -25,6 +25,7 @@ describe("Forever Brenda celebration details", () => {
       ...siteContent.gallery.map((photo) => photo.image),
     ];
     expect(siteContent.poems).toHaveLength(3);
-    expect(new Set(configuredImages.filter(Boolean)).size).toBe(15);
+    expect(new Set(configuredImages).size).toBe(7);
+    expect(configuredImages.every((image) => image.startsWith("/__l5e/assets-v1/"))).toBe(true);
   });
 });

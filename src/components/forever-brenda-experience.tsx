@@ -51,7 +51,6 @@ function PhotoFrame({
   imageClassName = "",
   loading = "lazy",
   label = "A photograph will be added here",
-  temporaryLabel,
 }: {
   src: string;
   alt: string;
@@ -59,19 +58,11 @@ function PhotoFrame({
   imageClassName?: string;
   loading?: "eager" | "lazy";
   label?: string;
-  temporaryLabel?: string;
 }) {
   return (
     <div className={`photo-frame relative overflow-hidden ${className}`}>
       {src ? (
-        <>
-          <img className={`h-full w-full object-cover ${imageClassName}`} src={src} alt={alt} loading={loading} />
-          {temporaryLabel && (
-            <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] border border-champagne/45 bg-background/90 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-wine">
-              {temporaryLabel}
-            </span>
-          )}
-        </>
+        <img className={`h-full w-full object-cover ${imageClassName}`} src={src} alt={alt} loading={loading} />
       ) : (
         <div className="photo-placeholder flex h-full min-h-48 flex-col items-center justify-center gap-3 px-5 text-center">
           <Flower2 aria-hidden="true" className="h-6 w-6 text-champagne" />
@@ -327,10 +318,9 @@ export function ForeverBrendaExperience() {
                 <div className="portrait-frame aspect-[16/10] overflow-hidden sm:aspect-[4/5]">
                   <PhotoFrame
                     src={portraitImage}
-                    alt="Temporary generated portrait of a fictional graduate; replace with Brenda's portrait"
+                    alt="Brenda smiling in a close-up portrait against a blue sky"
                     loading="eager"
                     label="A portrait of Brenda will go here"
-                    temporaryLabel="Illustrative only · not Brenda"
                     imageClassName="portrait-focus"
                     className="h-full"
                   />
@@ -385,10 +375,9 @@ export function ForeverBrendaExperience() {
               <div className="relative mx-auto w-full max-w-md">
                 <PhotoFrame
                   src={aboutImage}
-                  alt="A generated editorial visual to replace with Brenda's portrait"
+                  alt="Brenda in a light-blue outfit in a studio portrait"
                   className="aspect-[4/5]"
-                  label="Replace this temporary visual with a photograph of Brenda"
-                  temporaryLabel="Temporary graduation visual"
+                  label="A photograph of Brenda"
                 />
                 <span aria-hidden="true" className="absolute -bottom-4 -right-4 h-24 w-24 border-b border-r border-champagne" />
               </div>
@@ -478,7 +467,6 @@ export function ForeverBrendaExperience() {
                           alt={memory.imageAlt}
                           className="aspect-[16/10]"
                           label="Add a personal photograph for this memory"
-                          temporaryLabel="Generated placeholder · replace with your photo"
                         />
                       </div>
                       <div className={`flex flex-col justify-center ${index % 2 ? "sm:col-start-1 sm:row-start-1 sm:items-end sm:text-right" : ""}`}>
@@ -500,13 +488,13 @@ export function ForeverBrendaExperience() {
             <div className="mx-auto max-w-7xl px-6 sm:px-10">
               <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
                 <div>
-                  <SectionEyebrow>Her journey, year by year</SectionEyebrow>
+                  <SectionEyebrow>A collection of her moments</SectionEyebrow>
                   <h2 className="text-balance font-display text-5xl font-medium text-wine sm:text-6xl">
-                    From first year to graduation day.
+                    A journey worth celebrating.
                   </h2>
                 </div>
                 <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-                  Fifteen temporary images mark the way. Replace them with Brenda's photographs whenever they are ready.
+                  Seven photographs of Brenda, gathered in the order you shared them.
                 </p>
               </div>
               <div className="space-y-14">
@@ -548,7 +536,6 @@ export function ForeverBrendaExperience() {
                               alt={photo.imageAlt}
                               className={`aspect-[4/5] transition-shadow group-hover:shadow-lg ${photoIndex % 2 === 1 ? "aspect-square" : ""}`}
                               label={`Add Brenda's ${stage.toLowerCase()} photograph here`}
-                              temporaryLabel="Generated placeholder"
                             />
                             <span className="mt-3 block font-script text-2xl text-wine">{photo.caption}</span>
                           </motion.button>
@@ -709,7 +696,7 @@ export function ForeverBrendaExperience() {
             <>
               <DialogHeader>
                 <DialogTitle className="font-display text-2xl text-wine">{siteContent.gallery[selectedPhoto].caption}</DialogTitle>
-                <DialogDescription>Temporary visual — replace with a photograph from your story.</DialogDescription>
+                <DialogDescription>A photograph from Brenda's journey.</DialogDescription>
               </DialogHeader>
               <div
                 className="touch-pan-y"
@@ -730,7 +717,6 @@ export function ForeverBrendaExperience() {
                   alt={siteContent.gallery[selectedPhoto].imageAlt}
                   className="max-h-[65svh] min-h-[34svh]"
                   label="Add a favourite photograph here"
-                  temporaryLabel="Generated placeholder · replace with your photo"
                 />
               </div>
               <div className="flex justify-between">

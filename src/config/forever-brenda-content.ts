@@ -1,3 +1,11 @@
+import brendaBlueStudio from "@/assets/brenda-blue-studio.webp.asset.json";
+import brendaCampus from "@/assets/brenda-campus.webp.asset.json";
+import brendaOutdoorSelfie from "@/assets/brenda-outdoor-selfie.webp.asset.json";
+import brendaPortraitSky from "@/assets/brenda-portrait-sky.webp.asset.json";
+import brendaRedStudio from "@/assets/brenda-red-studio.webp.asset.json";
+import brendaRedTop from "@/assets/brenda-red-top.webp.asset.json";
+import brendaYellowTop from "@/assets/brenda-yellow-top.webp.asset.json";
+
 export type MemoryEntry = {
   title: string;
   date: string;
@@ -17,6 +25,16 @@ export type PoemEntry = {
   title: string;
   verse: string;
 };
+
+const photos = {
+  portraitSky: brendaPortraitSky.url,
+  yellowTop: brendaYellowTop.url,
+  outdoorSelfie: brendaOutdoorSelfie.url,
+  blueStudio: brendaBlueStudio.url,
+  redStudio: brendaRedStudio.url,
+  redTop: brendaRedTop.url,
+  campus: brendaCampus.url,
+} as const;
 
 export const siteContent = {
   name: "FOREVER BRENDA",
@@ -51,31 +69,23 @@ export const siteContent = {
     },
   ] satisfies PoemEntry[],
   memories: [
-    { title: "The day we met", date: "Add a date, if you like", caption: "Add your memory here.", image: "/images/forever/03-study-notes.webp", imageAlt: "Temporary study-themed placeholder; replace with a photo from the day you met" },
-    { title: "Our first conversation", date: "Add a date, if you like", caption: "Add your memory here.", image: "/images/forever/04-cafe-table.webp", imageAlt: "Temporary café placeholder; replace with a photo from your first conversation" },
-    { title: "When you became special", date: "Add a date, if you like", caption: "Add your memory here.", image: "/images/forever/05-cap-tassel.webp", imageAlt: "Temporary graduation detail; replace with a photo from this moment" },
-    { title: "Our favourite adventure", date: "Add a date, if you like", caption: "Add your memory here.", image: "/images/forever/06-hill-path.webp", imageAlt: "Temporary landscape placeholder; replace with a photo from your adventure" },
-    { title: "The memory that still makes us laugh", date: "Add a date, if you like", caption: "Add your memory here.", image: "/images/forever/07-city-lights.webp", imageAlt: "Temporary city image; replace with a photo from a funny memory" },
-    { title: "A moment we made it through together", date: "Add a date, if you like", caption: "Add your memory here.", image: "/images/forever/08-evening-rose.webp", imageAlt: "Temporary evening still life; replace with a photo from this chapter" },
-    { title: "A photograph we both love", date: "Add a date, if you like", caption: "Add your memory here.", image: "/images/forever/09-gown-chair.webp", imageAlt: "Temporary gown still life; replace with a favourite photograph" },
-    { title: "Today — your day", date: "4 December 2026", caption: "The world celebrates your achievement. I celebrate you.", image: "/images/forever/10-garden-rose.webp", imageAlt: "Temporary rose image; replace with a graduation day photograph" },
+    { title: "The day we met", date: "Add a date, if you like", caption: "Add your memory here.", image: photos.portraitSky, imageAlt: "Brenda smiling in a close-up portrait against a blue sky" },
+    { title: "Our first conversation", date: "Add a date, if you like", caption: "Add your memory here.", image: photos.yellowTop, imageAlt: "Brenda in a yellow top in sunlight" },
+    { title: "When you became special", date: "Add a date, if you like", caption: "Add your memory here.", image: photos.outdoorSelfie, imageAlt: "Brenda in a dark top outdoors under a blue sky" },
+    { title: "Our favourite adventure", date: "Add a date, if you like", caption: "Add your memory here.", image: photos.blueStudio, imageAlt: "Brenda in a light-blue outfit in a studio portrait" },
+    { title: "The memory that still makes us laugh", date: "Add a date, if you like", caption: "Add your memory here.", image: photos.redStudio, imageAlt: "Brenda in a white dress in a red studio portrait" },
+    { title: "A moment we made it through together", date: "Add a date, if you like", caption: "Add your memory here.", image: photos.redTop, imageAlt: "Brenda in a red top in a sunlit portrait" },
+    { title: "A photograph we both love", date: "Add a date, if you like", caption: "Add your memory here.", image: photos.campus, imageAlt: "Brenda in a light-blue dress outdoors near a campus building" },
+    { title: "Today — your day", date: "4 December 2026", caption: "The world celebrates your achievement. I celebrate you.", image: photos.portraitSky, imageAlt: "Brenda smiling in a close-up portrait against a blue sky" },
   ] satisfies MemoryEntry[],
   gallery: [
-    { stage: "First year", caption: "A first-year moment", image: "/images/forever/03-study-notes.webp", imageAlt: "Temporary generated placeholder for Brenda's first-year photo; replace with her real image" },
-    { stage: "First year", caption: "The beginning of her journey", image: "/images/forever/04-cafe-table.webp", imageAlt: "Temporary generated placeholder for Brenda's first-year photo; replace with her real image" },
-    { stage: "First year", caption: "One step at a time", image: "/images/forever/13-library.webp", imageAlt: "Temporary generated placeholder for Brenda's first-year photo; replace with her real image" },
-    { stage: "First year", caption: "A place for her own memory", image: "/images/forever/06-hill-path.webp", imageAlt: "Temporary generated placeholder for Brenda's first-year photo; replace with her real image" },
-    { stage: "The journey", caption: "Learning along the way", image: "/images/forever/07-city-lights.webp", imageAlt: "Temporary generated placeholder from Brenda's journey; replace with her real image" },
-    { stage: "The journey", caption: "A chapter in her story", image: "/images/forever/08-evening-rose.webp", imageAlt: "Temporary generated placeholder from Brenda's journey; replace with her real image" },
-    { stage: "The journey", caption: "Still becoming", image: "/images/forever/09-gown-chair.webp", imageAlt: "Temporary generated placeholder from Brenda's journey; replace with her real image" },
-    { stage: "The journey", caption: "Keep a memory here", image: "/images/forever/02-diploma-hands.webp", imageAlt: "Temporary generated placeholder from Brenda's journey; replace with her real image" },
-    { stage: "The final stretch", caption: "Almost at the finish line", image: "/images/forever/05-cap-tassel.webp", imageAlt: "Temporary generated placeholder for Brenda's final stretch; replace with her real image" },
-    { stage: "The final stretch", caption: "A season of growth", image: "/images/forever/10-garden-rose.webp", imageAlt: "Temporary generated placeholder for Brenda's final stretch; replace with her real image" },
-    { stage: "The final stretch", caption: "A moment before the milestone", image: "/images/forever/11-open-letter.webp", imageAlt: "Temporary generated placeholder for Brenda's final stretch; replace with her real image" },
-    { stage: "Graduation day", caption: "Her day to shine", image: "/images/forever/01-portrait-placeholder.webp", imageAlt: "Temporary generated portrait of a fictional graduate; replace with Brenda's graduation photo" },
-    { stage: "Graduation day", caption: "The day she earned it", image: "/images/forever/12-bouquet.webp", imageAlt: "Temporary generated placeholder for Brenda's graduation day; replace with her real image" },
-    { stage: "Graduation day", caption: "A new chapter begins", image: "/images/forever/14-tassel-detail.webp", imageAlt: "Temporary generated placeholder for Brenda's graduation day; replace with her real image" },
-    { stage: "Graduation day", caption: "A photograph to add here", image: "/images/forever/15-sunrise.webp", imageAlt: "Temporary generated placeholder for Brenda's graduation day; replace with her real image" },
+    { stage: "Her journey", caption: "A smile that brightens everything", image: photos.portraitSky, imageAlt: "Brenda smiling in a close-up portrait against a blue sky" },
+    { stage: "Her journey", caption: "A little sunshine", image: photos.yellowTop, imageAlt: "Brenda in a yellow top in sunlight" },
+    { stage: "Her journey", caption: "Under open skies", image: photos.outdoorSelfie, imageAlt: "Brenda in a dark top outdoors under a blue sky" },
+    { stage: "Her journey", caption: "Beautiful in blue", image: photos.blueStudio, imageAlt: "Brenda in a light-blue outfit in a studio portrait" },
+    { stage: "Her journey", caption: "Radiant in red", image: photos.redStudio, imageAlt: "Brenda in a white dress in a red studio portrait" },
+    { stage: "Her journey", caption: "Her own kind of glow", image: photos.redTop, imageAlt: "Brenda in a red top in a sunlit portrait" },
+    { stage: "Her journey", caption: "A moment on campus", image: photos.campus, imageAlt: "Brenda in a light-blue dress outdoors near a campus building" },
   ] satisfies GalleryEntry[],
   loveLetter: `My Dearest Brenda,\n\nI honestly don't know if words will ever be enough to express how proud I am of you.\n\nToday, I want you to pause for a moment and appreciate the woman you have become.\n\nYour journey, your determination and everything you have worked for deserve to be celebrated.\n\nI hope you never underestimate yourself. I hope you never forget how capable, beautiful, intelligent and extraordinary you are.\n\nI want to see you win. I want to see you grow. I want to see you chase every dream that lives inside your heart.\n\nAs you step into your future as an Emergency Medical Technician, I hope you carry this with you: you are worthy of all the good you give to the world.\n\nThe world may celebrate your qualification, but my heart will always celebrate the person you are—your warmth, your bright spirit, and the way you make my life feel more beautiful.\n\nThrough every new beginning and every winding road, I will be proud of you, believe in you, and love you with all my heart.\n\nAnd through every chapter, I hope you always remember that there is someone who believes in you, admires you and is genuinely proud to call you his love.\n\nThank you for being part of my story.\n\nThank you for the memories, the laughter, the little moments and everything that makes our journey ours.\n\nIf I could give you one thing, it would be the ability to see yourself through my eyes, even for a moment. Perhaps then you would understand just how special you are to me.\n\nCongratulations, my beautiful graduate.\n\nToday is yours. Own it. Enjoy it. Celebrate it.\n\nAnd never stop becoming everything you dream of being.\n\nForever proud of you.\n\nWith all my love.\n\n— Yours, always.`,
   finaleMessage: "Today, you graduated. Tomorrow, you conquer another dream. And I hope I get to be there, cheering you on through it all.",
@@ -83,5 +93,5 @@ export const siteContent = {
   musicUrl: "",
 } as const;
 
-export const portraitImage = "/images/forever/01-portrait-placeholder.webp";
-export const aboutImage = "/images/forever/02-diploma-hands.webp";
+export const portraitImage = photos.portraitSky;
+export const aboutImage = photos.blueStudio;
