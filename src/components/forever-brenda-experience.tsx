@@ -494,7 +494,7 @@ export function ForeverBrendaExperience() {
                   </h2>
                 </div>
                 <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-                  Seven photographs of Brenda, gathered in the order you shared them.
+                  All {siteContent.gallery.length} photographs of Brenda, gathered in the order you shared them.
                 </p>
               </div>
               <div className="space-y-14">
