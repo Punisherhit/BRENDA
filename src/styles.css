@@ -180,20 +180,32 @@
 }
 
 @media (min-width: 768px) {
-  html { scroll-padding-top: 4rem; }
+  html {
+    scroll-padding-top: 4rem;
+  }
 }
 
-@utility text-balance { text-wrap: balance; }
+@utility text-balance {
+  text-wrap: balance;
+}
 
 .opening-backdrop {
   background:
-    radial-gradient(ellipse at 48% 44%, color-mix(in oklch, var(--blush) 52%, transparent), transparent 55%),
+    radial-gradient(
+      ellipse at 48% 44%,
+      color-mix(in oklch, var(--blush) 52%, transparent),
+      transparent 55%
+    ),
     linear-gradient(145deg, var(--background), var(--paper) 54%, var(--blush));
 }
 
 .finale-backdrop {
   background:
-    radial-gradient(ellipse at 50% 12%, color-mix(in oklch, var(--rose) 34%, transparent), transparent 52%),
+    radial-gradient(
+      ellipse at 50% 12%,
+      color-mix(in oklch, var(--rose) 34%, transparent),
+      transparent 52%
+    ),
     linear-gradient(145deg, oklch(0.26 0.07 5), var(--wine) 52%, oklch(0.37 0.075 10));
 }
 
@@ -212,7 +224,9 @@
   transform: rotate(34deg);
 }
 
-.envelope-scene { perspective: 900px; }
+.envelope-scene {
+  perspective: 900px;
+}
 
 .envelope {
   transform-style: preserve-3d;
@@ -231,9 +245,14 @@
   transform-origin: top center;
 }
 
-.envelope-seal { z-index: 1; box-shadow: 0 2px 12px color-mix(in oklch, var(--wine) 18%, transparent); }
+.envelope-seal {
+  z-index: 1;
+  box-shadow: 0 2px 12px color-mix(in oklch, var(--wine) 18%, transparent);
+}
 
-.portrait-focus { object-position: center 27%; }
+.portrait-focus {
+  object-position: center 27%;
+}
 
 .confetti-piece {
   position: absolute;
@@ -245,6 +264,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

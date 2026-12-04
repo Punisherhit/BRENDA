@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
@@ -9,12 +9,10 @@ import {
   Flower2,
   GraduationCap,
   Heart,
+  Mail,
+  Phone,
   Music2,
-  Pause,
-  Play,
   Sparkles,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
 
 import { aboutImage, portraitImage, siteContent } from "@/config/forever-brenda-content";
@@ -62,7 +60,12 @@ function PhotoFrame({
   return (
     <div className={`photo-frame relative overflow-hidden ${className}`}>
       {src ? (
-        <img className={`h-full w-full object-cover ${imageClassName}`} src={src} alt={alt} loading={loading} />
+        <img
+          className={`h-full w-full object-cover ${imageClassName}`}
+          src={src}
+          alt={alt}
+          loading={loading}
+        />
       ) : (
         <div className="photo-placeholder flex h-full min-h-48 flex-col items-center justify-center gap-3 px-5 text-center">
           <Flower2 aria-hidden="true" className="h-6 w-6 text-champagne" />
@@ -125,67 +128,30 @@ export function ForeverBrendaExperience() {
   const [finalReveal, setFinalReveal] = useState(false);
   const [secretOpen, setSecretOpen] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const audioRef = useRef<HTMLAudioElement>(null);
   const touchStartX = useRef<number | null>(null);
-  const hasMusic = Boolean(siteContent.musicUrl);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || !hasMusic) return;
-    const update = () => setProgress(audio.currentTime);
-    const setLength = () => setDuration(audio.duration || 0);
-    const stop = () => setIsPlaying(false);
-    audio.addEventListener("timeupdate", update);
-    audio.addEventListener("loadedmetadata", setLength);
-    audio.addEventListener("ended", stop);
-    return () => {
-      audio.removeEventListener("timeupdate", update);
-      audio.removeEventListener("loadedmetadata", setLength);
-      audio.removeEventListener("ended", stop);
-    };
-  }, [hasMusic]);
-
-  const toggleMusic = async () => {
-    const audio = audioRef.current;
-    if (!audio || !hasMusic) return;
-    if (audio.paused) {
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch {
-        setIsPlaying(false);
-      }
-    } else {
-      audio.pause();
-      setIsPlaying(false);
-    }
-  };
 
   const changePhoto = (direction: -1 | 1) => {
     if (selectedPhoto === null) return;
-    setSelectedPhoto((selectedPhoto + direction + siteContent.gallery.length) % siteContent.gallery.length);
+    setSelectedPhoto(
+      (selectedPhoto + direction + siteContent.gallery.length) % siteContent.gallery.length,
+    );
   };
 
   const scrollTo = (selector: string) => {
-    document.querySelector(selector)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    document
+      .querySelector(selector)
+      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   const openSurprise = () => {
     if (envelopeOpen) return;
     setEnvelopeOpen(true);
-    window.setTimeout(() => {
-      setOpened(true);
-    }, reduceMotion ? 0 : 650);
-  };
-
-  const formatTime = (seconds: number) => {
-    if (!Number.isFinite(seconds)) return "0:00";
-    const minutes = Math.floor(seconds / 60);
-    return `${minutes}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
+    window.setTimeout(
+      () => {
+        setOpened(true);
+      },
+      reduceMotion ? 0 : 650,
+    );
   };
 
   const galleryStages = [...new Set(siteContent.gallery.map((photo) => photo.stage))];
@@ -209,7 +175,9 @@ export function ForeverBrendaExperience() {
               <h1 className="max-w-2xl font-display text-4xl font-medium leading-[1.08] text-wine sm:text-6xl">
                 {siteContent.opening.headline}
               </h1>
-              <p className="mt-5 font-script text-4xl text-rose sm:text-5xl">{siteContent.recipient}</p>
+              <p className="mt-5 font-script text-4xl text-rose sm:text-5xl">
+                {siteContent.recipient}
+              </p>
               <p className="mt-3 text-sm text-muted-foreground">{siteContent.opening.subtitle}</p>
 
               <motion.div
@@ -220,7 +188,11 @@ export function ForeverBrendaExperience() {
               >
                 <motion.div
                   className="envelope relative flex h-28 w-48 items-center justify-center"
-                  animate={envelopeOpen ? { rotateX: [0, -12, 78], scale: [1, 1.05, 0.94], opacity: [1, 1, 0.7] } : { rotateX: 0, scale: 1, opacity: 1 }}
+                  animate={
+                    envelopeOpen
+                      ? { rotateX: [0, -12, 78], scale: [1, 1.05, 0.94], opacity: [1, 1, 0.7] }
+                      : { rotateX: 0, scale: 1, opacity: 1 }
+                  }
                   transition={{ duration: reduceMotion ? 0.01 : 0.62 }}
                 >
                   <span className="envelope-fold" />
@@ -238,7 +210,11 @@ export function ForeverBrendaExperience() {
                 <Heart aria-hidden="true" className="h-4 w-4" />
                 {siteContent.opening.button}
               </Button>
-              <Button variant="ghost" className="mt-4 text-xs text-muted-foreground" onClick={() => setOpened(true)}>
+              <Button
+                variant="ghost"
+                className="mt-4 text-xs text-muted-foreground"
+                onClick={() => setOpened(true)}
+              >
                 Skip opening
               </Button>
             </div>
@@ -250,12 +226,19 @@ export function ForeverBrendaExperience() {
         <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
           <nav aria-label="Main navigation" className="mx-auto max-w-7xl">
             <div className="flex items-center justify-between gap-4 px-5 py-2.5 sm:px-8 md:py-3">
-              <a href="#top" className="whitespace-nowrap font-display text-base font-semibold text-wine sm:text-lg">
+              <a
+                href="#top"
+                className="whitespace-nowrap font-display text-base font-semibold text-wine sm:text-lg"
+              >
                 {siteContent.name}
               </a>
               <div className="hidden items-center gap-6 md:flex">
                 {navItems.map((item) => (
-                  <a key={item.href} href={item.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+                  >
                     {item.label}
                   </a>
                 ))}
@@ -273,11 +256,15 @@ export function ForeverBrendaExperience() {
             </div>
             <div className="border-t border-border/50 md:hidden">
               <div className="flex items-center gap-6 overflow-x-auto whitespace-nowrap px-5 py-2.5 text-xs sm:px-8">
-              {navItems.map((item) => (
-                <a key={item.href} href={item.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
-                  {item.label}
-                </a>
-              ))}
+                {navItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {item.label}
+                  </a>
+                ))}
               </div>
             </div>
           </nav>
@@ -298,15 +285,20 @@ export function ForeverBrendaExperience() {
                   The world celebrates your achievement.
                   <span className="mt-2 block italic text-rose">I celebrate you.</span>
                 </h2>
-                <p className="mt-5 font-script text-5xl text-wine sm:mt-7 sm:text-6xl">{siteContent.recipient}</p>
+                <p className="mt-5 font-script text-5xl text-wine sm:mt-7 sm:text-6xl">
+                  {siteContent.recipient}
+                </p>
                 <p className="mt-2 max-w-lg text-sm leading-7 text-muted-foreground sm:mt-3 sm:text-base">
-                  Today, your hard work becomes a beautiful new beginning. This little corner of the world is all yours.
+                  Today, your hard work becomes a beautiful new beginning. This little corner of the
+                  world is all yours.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-8">
                   <Button onClick={() => scrollTo("#our-story")} className="gap-3">
                     Your story, our story <ArrowDown aria-hidden="true" className="h-4 w-4" />
                   </Button>
-                  <span className="text-xs uppercase tracking-[0.13em] text-rose">Made with all my love</span>
+                  <span className="text-xs uppercase tracking-[0.13em] text-rose">
+                    Made with all my love
+                  </span>
                 </div>
               </motion.div>
               <motion.div
@@ -332,9 +324,15 @@ export function ForeverBrendaExperience() {
             </div>
             <div className="relative z-10 border-y border-champagne/35 bg-background/55">
               <div className="mx-auto grid max-w-7xl grid-cols-1 gap-3 px-6 py-5 text-center sm:grid-cols-3 sm:px-12">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rose">A remarkable woman</p>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rose">A hard-earned diploma</p>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rose">A love worth celebrating</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rose">
+                  A remarkable woman
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rose">
+                  A hard-earned diploma
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rose">
+                  A love worth celebrating
+                </p>
               </div>
             </div>
           </section>
@@ -345,12 +343,17 @@ export function ForeverBrendaExperience() {
               <div>
                 <SectionEyebrow>Her moment to shine</SectionEyebrow>
                 <div className="flex items-center gap-4">
-                <h2 className="font-display text-7xl font-medium leading-none sm:text-8xl">She did it.</h2>
+                  <h2 className="font-display text-7xl font-medium leading-none sm:text-8xl">
+                    She did it.
+                  </h2>
                   <motion.span
                     animate={reduceMotion ? false : { rotate: [-5, 5, -5], y: [0, -3, 0] }}
                     transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
                   >
-                    <GraduationCap aria-hidden="true" className="h-9 w-9 shrink-0 text-champagne sm:h-12 sm:w-12" />
+                    <GraduationCap
+                      aria-hidden="true"
+                      className="h-9 w-9 shrink-0 text-champagne sm:h-12 sm:w-12"
+                    />
                   </motion.span>
                 </div>
                 <div className="mt-8 h-px w-20 bg-champagne" />
@@ -362,7 +365,10 @@ export function ForeverBrendaExperience() {
               <div className="max-w-xl border-l border-champagne/60 pl-7 sm:pl-10">
                 <Flower2 aria-hidden="true" className="mb-6 h-7 w-7 text-champagne" />
                 {siteContent.graduationMessage.split("\n\n").map((paragraph) => (
-                  <p key={paragraph} className="mb-4 text-sm leading-7 text-primary-foreground/85 last:mb-0">
+                  <p
+                    key={paragraph}
+                    className="mb-4 text-sm leading-7 text-primary-foreground/85 last:mb-0"
+                  >
                     {paragraph}
                   </p>
                 ))}
@@ -379,7 +385,10 @@ export function ForeverBrendaExperience() {
                   className="aspect-[4/5]"
                   label="A photograph of Brenda"
                 />
-                <span aria-hidden="true" className="absolute -bottom-4 -right-4 h-24 w-24 border-b border-r border-champagne" />
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-4 -right-4 h-24 w-24 border-b border-r border-champagne"
+                />
               </div>
               <div>
                 <SectionEyebrow>The woman behind the achievement</SectionEyebrow>
@@ -387,7 +396,8 @@ export function ForeverBrendaExperience() {
                   Beautiful is an understatement.
                 </h2>
                 <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground">
-                  A diploma tells a story of what you achieved. It could never tell the whole story of who you are.
+                  A diploma tells a story of what you achieved. It could never tell the whole story
+                  of who you are.
                 </p>
                 <div className="mt-8 divide-y divide-border border-y border-border">
                   {siteContent.appreciation.map((message, index) => (
@@ -445,11 +455,15 @@ export function ForeverBrendaExperience() {
                   Our story is my favourite story.
                 </h2>
                 <p className="mt-5 text-sm leading-7 text-muted-foreground">
-                  Every little detail belongs to you. Add the dates, photographs and words only the two of you know.
+                  From the day we met to all the sunsets we have watched together, these are the
+                  moments I wish I could relive a thousand times.
                 </p>
               </div>
               <div className="relative mx-auto max-w-4xl">
-                <span aria-hidden="true" className="absolute bottom-10 left-[19px] top-6 w-px bg-champagne/70 sm:left-1/2 sm:-translate-x-px" />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-10 left-[19px] top-6 w-px bg-champagne/70 sm:left-1/2 sm:-translate-x-px"
+                />
                 <div className="space-y-8 sm:space-y-10">
                   {siteContent.memories.map((memory, index) => (
                     <motion.article
@@ -460,8 +474,13 @@ export function ForeverBrendaExperience() {
                       transition={{ duration: 0.5 }}
                       className={`relative grid gap-5 pl-12 sm:grid-cols-[1fr_1fr] sm:gap-12 sm:pl-0 ${index % 2 ? "sm:[&>div:first-of-type]:order-2" : ""}`}
                     >
-                      <span aria-hidden="true" className="absolute left-[12px] top-5 z-10 h-4 w-4 rounded-full border-2 border-champagne bg-background sm:left-1/2 sm:-translate-x-1/2" />
-                      <div className={`photo-frame overflow-hidden ${index % 2 ? "sm:col-start-2" : ""}`}>
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-[12px] top-5 z-10 h-4 w-4 rounded-full border-2 border-champagne bg-background sm:left-1/2 sm:-translate-x-1/2"
+                      />
+                      <div
+                        className={`photo-frame overflow-hidden ${index % 2 ? "sm:col-start-2" : ""}`}
+                      >
                         <PhotoFrame
                           src={memory.image}
                           alt={memory.imageAlt}
@@ -469,33 +488,39 @@ export function ForeverBrendaExperience() {
                           label="Add a personal photograph for this memory"
                         />
                       </div>
-                      <div className={`flex flex-col justify-center ${index % 2 ? "sm:col-start-1 sm:row-start-1 sm:items-end sm:text-right" : ""}`}>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-rose">{memory.date}</p>
-                        <h3 className="mt-2 font-display text-2xl font-semibold text-wine sm:text-3xl">{memory.title}</h3>
-                        <p className="mt-3 max-w-sm font-script text-3xl leading-tight text-rose">{memory.caption}</p>
+                      <div
+                        className={`flex flex-col justify-center ${index % 2 ? "sm:col-start-1 sm:row-start-1 sm:items-end sm:text-right" : ""}`}
+                      >
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-rose">
+                          {memory.date}
+                        </p>
+                        <h3 className="mt-2 font-display text-2xl font-semibold text-wine sm:text-3xl">
+                          {memory.title}
+                        </h3>
+                        <p className="mt-3 max-w-sm font-script text-3xl leading-tight text-rose">
+                          {memory.caption}
+                        </p>
                       </div>
                     </motion.article>
                   ))}
                 </div>
               </div>
               <p className="mx-auto mt-16 max-w-2xl text-center font-display text-3xl italic leading-snug text-wine sm:text-4xl">
-                Of all the beautiful things life has given me, getting to know you is one of my favourites.
+                Of all the beautiful things life has given me, getting to know you is one of my
+                favourites.
               </p>
             </div>
           </section>
 
           <section id="photographs" className="bg-blush/60 py-20 sm:py-28">
             <div className="mx-auto max-w-7xl px-6 sm:px-10">
-              <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <div className="mb-12">
                 <div>
                   <SectionEyebrow>A collection of her moments</SectionEyebrow>
                   <h2 className="text-balance font-display text-5xl font-medium text-wine sm:text-6xl">
                     A journey worth celebrating.
                   </h2>
                 </div>
-                <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-                  All {siteContent.gallery.length} photographs of Brenda, gathered in the order you shared them.
-                </p>
               </div>
               <div className="space-y-14">
                 {galleryStages.map((stage, stageIndex) => {
@@ -509,13 +534,13 @@ export function ForeverBrendaExperience() {
                         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                         {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
                         viewport={{ once: true, amount: 0.4 }}
-                        transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: stageIndex * 0.06 }}
+                        transition={{
+                          duration: reduceMotion ? 0.01 : 0.55,
+                          delay: stageIndex * 0.06,
+                        }}
                         className="mb-5 flex items-end justify-between gap-4 border-b border-champagne/55 pb-3"
                       >
                         <h3 className="font-display text-3xl font-medium text-wine">{stage}</h3>
-                        <span className="text-xs uppercase tracking-[0.12em] text-muted-foreground">
-                          {stagePhotos.length} photographs
-                        </span>
                       </motion.div>
                       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
                         {stagePhotos.map(({ photo, index }, photoIndex) => (
@@ -528,7 +553,10 @@ export function ForeverBrendaExperience() {
                             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                             {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
                             viewport={{ once: true, amount: 0.15 }}
-                            transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: photoIndex * 0.07 }}
+                            transition={{
+                              duration: reduceMotion ? 0.01 : 0.55,
+                              delay: photoIndex * 0.07,
+                            }}
                             {...(reduceMotion ? {} : { whileHover: { y: -4 } })}
                           >
                             <PhotoFrame
@@ -537,7 +565,9 @@ export function ForeverBrendaExperience() {
                               className={`aspect-[4/5] transition-shadow group-hover:shadow-lg ${photoIndex % 2 === 1 ? "aspect-square" : ""}`}
                               label={`Add Brenda's ${stage.toLowerCase()} photograph here`}
                             />
-                            <span className="mt-3 block font-script text-2xl text-wine">{photo.caption}</span>
+                            <span className="mt-3 block font-script text-2xl text-wine">
+                              {photo.caption}
+                            </span>
                           </motion.button>
                         ))}
                       </div>
@@ -548,23 +578,32 @@ export function ForeverBrendaExperience() {
             </div>
           </section>
 
-          <section id="love-letter" className="opening-backdrop relative overflow-hidden py-20 sm:py-28">
+          <section
+            id="love-letter"
+            className="opening-backdrop relative overflow-hidden py-20 sm:py-28"
+          >
             <Petals />
             <div className="relative mx-auto max-w-4xl px-6 sm:px-10">
               <div className="mb-10 text-center">
                 <SectionEyebrow>A few words from my heart</SectionEyebrow>
-                <h2 className="font-display text-5xl font-medium text-wine sm:text-6xl">A letter, just for you.</h2>
+                <h2 className="font-display text-5xl font-medium text-wine sm:text-6xl">
+                  A letter, just for you.
+                </h2>
               </div>
               <div className="letter-paper mx-auto max-w-3xl border border-champagne/45 px-7 py-10 sm:px-16 sm:py-14">
                 <div className="mx-auto flex max-w-xl flex-col items-center text-center">
                   <Heart aria-hidden="true" className="mb-5 h-5 w-5 text-rose" />
                   <p className="font-script text-4xl text-wine">My Dearest Brenda,</p>
                   <p className="mt-4 max-w-lg text-sm leading-7 text-muted-foreground">
-                    There are some things I want you to hear slowly, with all the love they were written with.
+                    There are some things I want you to hear slowly, with all the love they were
+                    written with.
                   </p>
                   <Button className="mt-7" onClick={() => setLetterOpen((current) => !current)}>
                     {letterOpen ? "Fold the letter" : "There's something I want you to know..."}
-                    <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${letterOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-4 w-4 transition-transform ${letterOpen ? "rotate-180" : ""}`}
+                    />
                   </Button>
                 </div>
                 <AnimatePresence initial={false}>
@@ -597,67 +636,44 @@ export function ForeverBrendaExperience() {
             <div className="mx-auto grid max-w-6xl gap-10 px-6 sm:px-10 md:grid-cols-[1fr_auto] md:items-center">
               <div>
                 <SectionEyebrow>A little music, if you like</SectionEyebrow>
-                <h2 className="font-display text-3xl font-medium text-wine sm:text-4xl">A quiet soundtrack for this moment.</h2>
-                <p className="mt-3 text-sm text-muted-foreground">No instrumental has been added yet.</p>
+                <h2 className="font-display text-3xl font-medium text-wine sm:text-4xl">
+                  A quiet soundtrack for this moment.
+                </h2>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Listen closely, my love� somewhere between every note and every heartbeat, there
+                  is a heart that beats only for you.
+                </p>
               </div>
-              <div className="flex items-center gap-4 border-y border-border py-4 md:min-w-72">
-                <Button
-                  aria-label={isPlaying ? "Pause music" : "Play music"}
-                  variant="outline"
-                  size="icon"
-                  disabled={!hasMusic}
-                  onClick={() => void toggleMusic()}
-                  title={hasMusic ? (isPlaying ? "Pause music" : "Play music") : "No music added yet"}
-                >
-                  {isPlaying ? <Pause /> : <Play />}
-                </Button>
-                <Music2 aria-hidden="true" className="h-4 w-4 shrink-0 text-rose" />
-                <input
-                  aria-label="Music progress"
-                  className="music-progress min-w-0 flex-1"
-                  type="range"
-                  min={0}
-                  max={duration || 1}
-                  value={Math.min(progress, duration || 1)}
-                  disabled={!hasMusic || !duration}
-                  onChange={(event) => {
-                    const next = Number(event.target.value);
-                    if (audioRef.current) audioRef.current.currentTime = next;
-                    setProgress(next);
-                  }}
-                />
-                <span className="min-w-12 text-right text-[10px] tabular-nums text-muted-foreground">
-                  {formatTime(progress)} / {formatTime(duration)}
-                </span>
-                <Button
-                  aria-label={isMuted ? "Unmute music" : "Mute music"}
-                  variant="ghost"
-                  size="icon"
-                  disabled={!hasMusic}
-                  onClick={() => {
-                    const next = !isMuted;
-                    setIsMuted(next);
-                    if (audioRef.current) audioRef.current.muted = next;
-                  }}
-                >
-                  {isMuted ? <VolumeX /> : <Volume2 />}
-                </Button>
-                {hasMusic && <audio ref={audioRef} src={siteContent.musicUrl} preload="metadata" />}
-              </div>
+              <a
+                href="https://youtu.be/OXKNU6yOjqY?list=RDOXKNU6yOjqY"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <Music2 aria-hidden="true" className="h-4 w-4" />
+                Listen on YouTube
+              </a>
             </div>
           </section>
-
           <section className="finale-backdrop relative overflow-hidden py-24 text-primary-foreground sm:py-32">
             <Petals />
             <div className="relative mx-auto max-w-4xl px-6 text-center sm:px-10">
               <Sparkles aria-hidden="true" className="mx-auto mb-7 h-6 w-6 text-champagne" />
-              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-champagne">The grand finale</p>
+              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-champagne">
+                The grand finale
+              </p>
               <h2 className="text-balance font-display text-5xl font-medium leading-tight sm:text-7xl">
                 Congratulations, my love.
               </h2>
-              <p className="mt-5 font-script text-4xl text-champagne sm:text-5xl">The world is yours, Brenda.</p>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground/70">The best is still ahead of you.</p>
-              <p className="mx-auto mt-8 max-w-xl text-sm leading-7 text-primary-foreground/80">{siteContent.finaleMessage}</p>
+              <p className="mt-5 font-script text-4xl text-champagne sm:text-5xl">
+                The world is yours, Brenda.
+              </p>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground/70">
+                The best is still ahead of you.
+              </p>
+              <p className="mx-auto mt-8 max-w-xl text-sm leading-7 text-primary-foreground/80">
+                {siteContent.finaleMessage}
+              </p>
               <div className="mt-9">
                 <Button variant="secondary" onClick={() => setFinalReveal((current) => !current)}>
                   {finalReveal ? "Keep this close" : "One last thing..."}
@@ -672,30 +688,63 @@ export function ForeverBrendaExperience() {
                     exit={{ opacity: 0, y: 8 }}
                     className="mx-auto mt-8 max-w-2xl font-display text-2xl italic leading-snug text-primary-foreground sm:text-3xl"
                   >
-                    If I had to make this website again, I would still choose you as its inspiration.
+                    If I had to make this website again, I would still choose you as its
+                    inspiration.
                   </motion.p>
                 )}
               </AnimatePresence>
-              <p className="mt-16 font-script text-3xl text-champagne">Made with love, by your favourite software engineer.</p>
+              <p className="mt-16 font-script text-3xl text-champagne">
+                Made with love, by your favourite software engineer.
+              </p>
             </div>
           </section>
         </main>
 
         <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-border bg-background px-6 py-5 text-xs text-muted-foreground sm:px-10">
-          <span>{siteContent.name} · {siteContent.date}</span>
-          <button className="inline-flex items-center gap-2 text-rose" type="button" onClick={() => setSecretOpen(true)}>
-            <Heart aria-hidden="true" className="h-3.5 w-3.5" />
-            Just between us
-          </button>
+          <span>
+            {siteContent.name} � {siteContent.date}
+          </span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span>Design &amp; Developed by: ANTHONY DERIC</span>
+            <a
+              className="inline-flex items-center gap-2 transition-colors hover:text-rose"
+              href="https://wa.me/254103120054"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Phone aria-hidden="true" className="h-3.5 w-3.5" />
+              +254 103 120 054
+            </a>
+            <a
+              className="inline-flex items-center gap-2 transition-colors hover:text-rose"
+              href="mailto:antondewin457@gmail.com"
+            >
+              <Mail aria-hidden="true" className="h-3.5 w-3.5" />
+              antondewin457@gmail.com
+            </a>
+            <button
+              className="inline-flex items-center gap-2 text-rose"
+              type="button"
+              onClick={() => setSecretOpen(true)}
+            >
+              <Heart aria-hidden="true" className="h-3.5 w-3.5" />
+              Just between us
+            </button>
+          </div>
         </footer>
       </div>
 
-      <Dialog open={selectedPhoto !== null} onOpenChange={(open) => !open && setSelectedPhoto(null)}>
+      <Dialog
+        open={selectedPhoto !== null}
+        onOpenChange={(open) => !open && setSelectedPhoto(null)}
+      >
         <DialogContent className="max-w-4xl border-border bg-background p-4 sm:p-7">
           {selectedPhoto !== null && siteContent.gallery[selectedPhoto] && (
             <>
               <DialogHeader>
-                <DialogTitle className="font-display text-2xl text-wine">{siteContent.gallery[selectedPhoto].caption}</DialogTitle>
+                <DialogTitle className="font-display text-2xl text-wine">
+                  {siteContent.gallery[selectedPhoto].caption}
+                </DialogTitle>
                 <DialogDescription>A photograph from Brenda's journey.</DialogDescription>
               </DialogHeader>
               <div
@@ -720,10 +769,18 @@ export function ForeverBrendaExperience() {
                 />
               </div>
               <div className="flex justify-between">
-                <Button variant="outline" onClick={() => changePhoto(-1)} aria-label="Previous photograph">
+                <Button
+                  variant="outline"
+                  onClick={() => changePhoto(-1)}
+                  aria-label="Previous photograph"
+                >
                   <ArrowLeft aria-hidden="true" /> Previous
                 </Button>
-                <Button variant="outline" onClick={() => changePhoto(1)} aria-label="Next photograph">
+                <Button
+                  variant="outline"
+                  onClick={() => changePhoto(1)}
+                  aria-label="Next photograph"
+                >
                   Next <ArrowRight aria-hidden="true" />
                 </Button>
               </div>

@@ -11,10 +11,10 @@ describe("Forever Brenda celebration details", () => {
     expect(siteContent.qualification).toBe("Diploma in Emergency Medical Technician");
   });
 
-  it("shows all fourteen distinct photos in upload order", () => {
-    expect(siteContent.gallery).toHaveLength(14);
+  it("shows all twenty distinct photos in upload order", () => {
+    expect(siteContent.gallery).toHaveLength(20);
     expect(siteContent.gallery.every((photo) => photo.stage === "Her journey")).toBe(true);
-    expect(new Set(siteContent.gallery.map((photo) => photo.image)).size).toBe(14);
+    expect(new Set(siteContent.gallery.map((photo) => photo.image)).size).toBe(20);
     const uploadOrder = [
       "brenda-portrait-sky.webp",
       "brenda-yellow-top.webp",
@@ -30,8 +30,16 @@ describe("Forever Brenda celebration details", () => {
       "brenda-wa0021.jpg",
       "brenda-wa0022.jpg",
       "brenda-wa0026.jpg",
+      "her-journey-wa0006.jpg",
+      "her-journey-wa0007.jpg",
+      "her-journey-wa0009.jpg",
+      "her-journey-wa0011.jpg",
+      "her-journey-wa0012.jpg",
+      "her-journey-wa0013.jpg",
     ];
-    expect(siteContent.gallery.every((photo, index) => photo.image.endsWith(uploadOrder[index] ?? ""))).toBe(true);
+    expect(
+      siteContent.gallery.every((photo, index) => photo.image.endsWith(uploadOrder[index] ?? "")),
+    ).toBe(true);
   });
 
   it("uses the uploaded photo assets throughout the celebration", () => {
@@ -42,7 +50,7 @@ describe("Forever Brenda celebration details", () => {
       ...siteContent.gallery.map((photo) => photo.image),
     ];
     expect(siteContent.poems).toHaveLength(3);
-    expect(new Set(configuredImages).size).toBe(14);
-    expect(configuredImages.every((image) => image.startsWith("/__l5e/assets-v1/"))).toBe(true);
+    expect(new Set(configuredImages).size).toBe(32);
+    expect(configuredImages.every((image) => image.startsWith("/images/"))).toBe(true);
   });
 });
